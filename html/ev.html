@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickClinic - Password Reset</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #36636e 0%, #44A08D 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            display: flex;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Side Panel */
+        .side-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .side-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: #1a3a8f; /* Blue background for logo */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+            padding: 15px;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .clinic-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .medical-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .floating-icon:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .floating-icon:nth-child(4) {
+            top: 80%;
+            right: 30%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-icon:nth-child(5) {
+            top: 40%;
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+        .floating-icon:nth-child(6) {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Form Panel */
+        .form-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-box.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message-box.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .message-box.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4ECDC4;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            font-size: 1.1rem;
+            color: #666;
+            pointer-events: none;
+        }
+
+        .resend-timer {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #4ECDC4;
+            margin-top: 6px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .resend-timer:hover:not(.disabled) {
+            color: #44A08D;
+            text-decoration: underline;
+        }
+
+        .resend-timer.disabled {
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-text {
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .submit-btn.loading .btn-text {
+            opacity: 0;
+        }
+
+        .submit-btn.loading .btn-loader {
+            opacity: 1;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .back-to-login {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .back-to-login a {
+            color: #4ECDC4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-to-login a:hover {
+            color: #44A08D;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .password-strength.show {
+            display: block;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #dc3545;
+        }
+
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #ffc107;
+        }
+
+        .password-strength-bar.strong {
+            width: 100%;
+            background: #28a745;
+        }
+
+        .password-strength-text {
+            font-size: 0.8rem;
+            margin-top: 4px;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 400px;
+            }
+            
+            .side-panel {
+                padding: 30px 20px;
+                min-height: 200px;
+            }
+            
+            .clinic-name {
+                font-size: 2rem;
+            }
+            
+            .form-panel {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .form-panel {
+                padding: 20px;
+            }
+            
+            .clinic-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="side-panel">
+            <div class="logo">
+                <!-- Real logo image with blue background -->
+                <img src="../img/logo.png" alt="QuickClinic Logo" class="logo-img">
+            </div>
+            <h1 class="clinic-name">QuickClinic</h1>
+            <p class="tagline" id="tagline">Your Health, Our Priority</p>
+            <div class="medical-icons">
+                <div class="floating-icon">💊</div>
+                <div class="floating-icon">🩺</div>
+                <div class="floating-icon">❤️</div>
+                <div class="floating-icon">🏥</div>
+                <div class="floating-icon">🔬</div>
+                <div class="floating-icon">🩹</div>
+            </div>
+        </div>
+        
+        <div class="form-panel">
+            <div class="form-container">
+                <h1 id="form-title" class="form-title">Forgot Password</h1>
+
+                <!-- Message Box -->
+                <div id="messageBox" class="message-box"></div>
+
+                <!-- Step 1: Email Request Form -->
+                <form id="email-request-form" onsubmit="handleEmailRequest(event)">
+                    <p class="form-subtitle">Enter your email address and we'll send you a verification code to reset your password.</p>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        <span class="input-icon">📧</span>
+                    </div>
+
+                    <button type="submit" id="send-code-btn" class="submit-btn">
+                        <span class="btn-text">Send Verification Code</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+
+                <!-- Step 2: Verification and New Password Form -->
+                <form id="verification-form" onsubmit="handlePasswordReset(event)" class="hidden">
+                    <p class="form-subtitle">We've sent a 6-digit verification code to your email. Please enter it below along with your new password.</p>
+
+                    <div class="input-group">
+                        <label for="verification-code">Verification Code</label>
+                        <input type="text" id="verification-code" name="code" required maxlength="6" pattern="\d{6}"
+                               placeholder="000000" style="letter-spacing: 8px; text-align: center;">
+                        <span class="input-icon">🔢</span>
+                    </div>
+                    <p id="resend-timer" class="resend-timer disabled">Resend Code (60s)</p>
+
+                    <div class="input-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" name="new-password" required minlength="8"
+                               placeholder="At least 8 characters">
+                        <span class="input-icon">🔒</span>
+                        <div class="password-strength">
+                            <div class="password-strength-bar"></div>
+                        </div>
+                        <div class="password-strength-text"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" required
+                               placeholder="Re-enter your password">
+                        <span class="input-icon">🔒</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Reset Password</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+
+                <div class="back-to-login">
+                    <a href="../html/LP.html">← Back to Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let resendTimer;
+        let resendCountdown = 60;
+
+        // Show message function
+        function showMessage(message, type = 'info') {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.className = `message-box ${type}`;
+            
+            setTimeout(() => {
+                messageBox.className = 'message-box';
+            }, 5000);
+        }
+
+        // Handle email request
+        async function handleEmailRequest(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const btn = document.getElementById('send-code-btn');
+            
+            // Validate email
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Set loading state
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Show success message
+                showMessage('Verification code sent! Please check your email.', 'success');
+                
+                // Switch to verification form
+                document.getElementById('email-request-form').classList.add('hidden');
+                document.getElementById('verification-form').classList.remove('hidden');
+                document.getElementById('form-title').textContent = 'Reset Password';
+                
+                // Start resend timer
+                startResendTimer();
+                
+            } catch (error) {
+                showMessage('Failed to send verification code. Please try again.', 'error');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        // Start resend timer
+        function startResendTimer() {
+            const resendBtn = document.getElementById('resend-timer');
+            resendCountdown = 60;
+            resendBtn.classList.add('disabled');
+            
+            resendTimer = setInterval(() => {
+                resendCountdown--;
+                resendBtn.textContent = `Resend Code (${resendCountdown}s)`;
+                
+                if (resendCountdown <= 0) {
+                    clearInterval(resendTimer);
+                    resendBtn.textContent = 'Resend Code';
+                    resendBtn.classList.remove('disabled');
+                }
+            }, 1000);
+            
+            resendBtn.onclick = function() {
+                if (!this.classList.contains('disabled')) {
+                    showMessage('Verification code resent!', 'info');
+                    startResendTimer();
+                }
+            };
+        }
+
+        // Password strength checker
+        document.getElementById('new-password')?.addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthBar = document.querySelector('.password-strength-bar');
+            const strengthText = document.querySelector('.password-strength-text');
+            const strengthContainer = document.querySelector('.password-strength');
+            
+            if (password.length === 0) {
+                strengthContainer.classList.remove('show');
+                return;
+            }
+            
+            strengthContainer.classList.add('show');
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+            
+            strengthBar.className = 'password-strength-bar';
+            
+            if (strength <= 1) {
+                strengthBar.classList.add('weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#dc3545';
+            } else if (strength <= 3) {
+                strengthBar.classList.add('medium');
+                strengthText.textContent = 'Medium password';
+                strengthText.style.color = '#ffc107';
+            } else {
+                strengthBar.classList.add('strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#28a745';
+            }
+        });
+
+        // Handle password reset
+        async function handlePasswordReset(event) {
+            event.preventDefault();
+            
+            const code = document.getElementById('verification-code').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const btn = event.target.querySelector('.submit-btn');
+            
+            // Validation
+            if (code.length !== 6 || !code.match(/^\d{6}$/)) {
+                showMessage('Please enter a valid 6-digit verification code.', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                showMessage('Password must be at least 8 characters long.', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('Passwords do not match.', 'error');
+                return;
+            }
+            
+            // Set loading state
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                showMessage('Password reset successful! Redirecting to login...', 'success');
+                
+                // Redirect to login after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                
+            } catch (error) {
+                showMessage('Failed to reset password. Please try again.', 'error');
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+        // Auto-focus and tab navigation for verification code
+        document.getElementById('verification-code')?.addEventListener('input', function(e) {
+            // Only allow numbers
+            this.value = this.value.replace(/\D/g, '');
+        });
+    </script>
+</body>
+</html>

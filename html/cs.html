@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickClinique - Staff Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+            background: rgb(26, 49, 180);
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .user-info i {
+            margin-right: 8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .dashboard-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4ECDC4;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: #4ECDC4;
+            font-weight: 600;
+        }
+
+        .section-header i {
+            margin-right: 10px;
+            color: #44A08D;
+            font-size: 1.3rem;
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e1e5e9;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+        .btn-primary {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #44A08D;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4ECDC4;
+            border: 1px solid #4ECDC4;
+        }
+
+        .btn-outline:hover {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4ECDC4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 95%;
+            max-width: 1000px;
+            max-height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e1e5e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e1e5e9;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+        }
+
+        /* BMI Status */
+        .bmi-normal {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        
+        .bmi-underweight {
+            color: #ff9800;
+            font-weight: 600;
+        }
+        
+        .bmi-overweight {
+            color: #ff5722;
+            font-weight: 600;
+        }
+        
+        .bmi-obese {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Records Modal Styles */
+        .records-tabs {
+            display: flex;
+            border-bottom: 1px solid #e1e5e9;
+            margin-bottom: 20px;
+        }
+
+        .records-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .records-tab.active {
+            border-bottom: 3px solid #4ECDC4;
+            color: #4ECDC4;
+        }
+
+        .records-content {
+            display: none;
+        }
+
+        .records-content.active {
+            display: block;
+        }
+
+        .patient-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4ECDC4;
+        }
+
+        .info-card h4 {
+            margin-bottom: 10px;
+            color: #4ECDC4;
+            border-bottom: 1px solid #e1e5e9;
+            padding-bottom: 5px;
+        }
+
+        .medical-history {
+            margin-bottom: 20px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .history-table th, .history-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .history-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .prescription-form {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .prescription-items-list {
+            margin: 15px 0;
+        }
+
+        .prescription-item-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .prescription-item-row input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #e1e5e9;
+            border-radius: 4px;
+        }
+
+        .remove-item {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .add-item-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* BMI Calculator */
+        .bmi-calculator {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .bmi-result {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .bmi-underweight {
+            background: #e3f2fd;
+            color: #0d47a1;
+        }
+
+        .bmi-normal {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .bmi-overweight {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .bmi-obese {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* BMI Meter Styles */
+        .bmi-meter-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .bmi-meter {
+            height: 30px;
+            background: linear-gradient(to right, #4ECDC4, #FFD166, #EF476F);
+            border-radius: 15px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bmi-meter-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .bmi-indicator {
+            position: absolute;
+            top: -5px;
+            width: 3px;
+            height: 40px;
+            background: #333;
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+        }
+
+        .bmi-categories {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .bmi-category {
+            text-align: center;
+            flex: 1;
+            padding: 5px;
+        }
+
+        .bmi-category.underweight {
+            color: #4ECDC4;
+        }
+
+        .bmi-category.normal {
+            color: #06D6A0;
+        }
+
+        .bmi-category.overweight {
+            color: #FFD166;
+        }
+
+        .bmi-category.obese {
+            color: #EF476F;
+        }
+
+        /* Messaging Styles */
+        .message-container {
+            height: 300px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-header {
+            background: #4ECDC4;
+            color: white;
+            padding: 12px 15px;
+            font-weight: 600;
+        }
+
+        .message-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        .message-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #4ECDC4;
+        }
+
+        .message-input {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        /* Booking Approval Styles */
+        .booking-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .assign-doctor-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .patient-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 5px 10px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .dashboard-stats {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stat-card {
+                min-width: 120px;
+            }
+            
+            .prescription-item-row {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                       <img src="../img/logo.png" alt="QuickClinic Logo" class="logo-img">
+                    QuickClinique - Staff
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Patients</a></li>
+                    <li><a href="#"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Messages</a></li>
+                </ul>
+                <div class="user-info">
+                    <i class="fas fa-user-md"></i>
+                    <span>Logout</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Staff Dashboard</h1>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Pending Appointments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">Today's Patients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Unread Messages</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Booking Approval Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-calendar-check"></i>
+                        <h2>Booking Approval</h2>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="booking-search" placeholder="Search appointments...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Date & Time</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table">
+                            <!-- Bookings will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Patient Records Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-users"></i>
+                        <h2>Patient Records</h2>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="patient-search" placeholder="Search patients...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Last Visit</th>
+                                <th>BMI</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patients-table">
+                            <!-- Patients will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BMI Calculator Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-weight"></i>
+                        <h2>BMI Calculator</h2>
+                    </div>
+                    <div class="bmi-calculator">
+                        <div class="form-group">
+                            <label for="patient-select">Select Patient</label>
+                            <select id="patient-select">
+                                <option value="">-- Select Patient --</option>
+                                <!-- Patients will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="Enter height in cm">
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="Enter weight in kg">
+                        </div>
+                        <button class="btn btn-primary" id="calculate-bmi">
+                            <i class="fas fa-calculator"></i> Calculate BMI
+                        </button>
+                        <div id="bmi-result" class="bmi-result" style="display: none;">
+                            <!-- BMI result will be shown here -->
+                        </div>
+                    </div>
+                    
+                    <!-- BMI Meter -->
+                    <div class="bmi-meter-container">
+                        <h3>BMI Meter</h3>
+                        <div class="bmi-meter">
+                            <div class="bmi-indicator" id="bmi-indicator"></div>
+                        </div>
+                        <div class="bmi-meter-labels">
+                            <span>15</span>
+                            <span>18.5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>40</span>
+                        </div>
+                        <div class="bmi-categories">
+                            <div class="bmi-category underweight">Underweight</div>
+                            <div class="bmi-category normal">Normal</div>
+                            <div class="bmi-category overweight">Overweight</div>
+                            <div class="bmi-category obese">Obese</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messaging Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-comments"></i>
+                        <h2>Patient Messaging</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="message-patient">Select Patient to Message</label>
+                        <select id="message-patient">
+                            <option value="">-- Select Patient --</option>
+                            <!-- Patients will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="message-container">
+                        <div class="message-header">
+                            Messages
+                        </div>
+                        <div class="message-list" id="message-list">
+                            <!-- Messages will be populated by JavaScript -->
+                        </div>
+                        <div class="message-input">
+                            <input type="text" id="new-message" placeholder="Type your message...">
+                            <button class="btn btn-primary btn-sm" id="send-message">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Assign Doctor Modal -->
+    <div class="modal" id="assign-doctor-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Doctor to Appointment</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="appointment-patient">Patient</label>
+                    <input type="text" id="appointment-patient" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-service">Service</label>
+                    <input type="text" id="appointment-service" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-date">Date & Time</label>
+                    <input type="text" id="appointment-date" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="assigned-doctor">Assign Doctor</label>
+                    <select id="assigned-doctor">
+                        <option value="">-- Select Doctor --</option>
+                        <option value="dr-carolyn">Dr. Carolyn Go-Uang</option>
+                        <option value="dr-jewel">Dr. Jewel Ann Marie Abella</option>
+                        <option value="dr-hermogina">Dr. Hermogina Jao-Co</option>
+                        <option value="dr-rosalinda">Dr. Rosalinda Margallo</option>
+                        <option value="dr-concepcion">Dr. Concepcion Tundag</option>
+                        <option value="dr-cherryl">Dr. Cherryl Abineta-Asibal</option>
+                        <option value="dr-emmanuel">Dr. Emmanuel Mercado</option>
+                        <option value="dr-frances">Dr. Frances Mae Licong</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-notes">Notes (Optional)</label>
+                    <textarea id="appointment-notes" rows="3" placeholder="Add any notes about this appointment"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="save-assignment">
+                    <i class="fas fa-save"></i> Assign Doctor
+                </button>
+                <button class="btn btn-outline close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Records Modal -->
+    <div class="modal" id="records-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Patient Medical Records</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="records-tabs">
+                    <div class="records-tab active" data-tab="patient-info">Patient Information</div>
+                    <div class="records-tab" data-tab="medical-history">Medical History</div>
+                    <div class="records-tab" data-tab="prescriptions">Prescriptions</div>
+                </div>
+                
+                <!-- Patient Information Tab -->
+                <div class="records-content active" id="patient-info-tab">
+                    <div class="patient-info-grid">
+                        <div class="info-card">
+                            <h4>Personal Information</h4>
+                            <div class="form-group">
+                                <label>Patient ID</label>
+                                <input type="text" id="record-patient-id" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="record-patient-name">
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" id="record-patient-dob">
+                            </div>
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select id="record-patient-gender">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="text" id="record-patient-contact">
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h4>Medical Information</h4>
+                            <div class="form-group">
+                                <label>Blood Type</label>
+                                <select id="record-patient-bloodtype">
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Allergies</label>
+                                <textarea id="record-patient-allergies" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Current Medications</label>
+                                <textarea id="record-patient-medications" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Medical Conditions</label>
+                                <textarea id="record-patient-conditions" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medical History Tab -->
+                <div class="records-content" id="medical-history-tab">
+                    <div class="medical-history">
+                        <h4>Visit History</h4>
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Doctor</th>
+                                    <th>Diagnosis</th>
+                                    <th>Treatment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medical-history-body">
+                                <!-- Medical history will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="prescription-form">
+                        <h4>Add New Visit Record</h4>
+                        <div class="form-group">
+                            <label for="visit-date">Date</label>
+                            <input type="date" id="visit-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-doctor">Doctor</label>
+                            <select id="visit-doctor">
+                                <option value="dr-carolyn">Dr. Carolyn Go-Uang</option>
+                                <option value="dr-jewel">Dr. Jewel Ann Marie Abella</option>
+                                <option value="dr-hermogina">Dr. Hermogina Jao-Co</option>
+                                <option value="dr-rosalinda">Dr. Rosalinda Margallo</option>
+                                <option value="dr-concepcion">Dr. Concepcion Tundag</option>
+                                <option value="dr-cherryl">Dr. Cherryl Abineta-Asibal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-diagnosis">Diagnosis</label>
+                            <input type="text" id="visit-diagnosis" placeholder="Enter diagnosis">
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-treatment">Treatment</label>
+                            <textarea id="visit-treatment" rows="3" placeholder="Enter treatment details"></textarea>
+                        </div>
+                        <button class="btn btn-primary" id="save-visit">
+                            <i class="fas fa-save"></i> Save Visit Record
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Prescriptions Tab -->
+                <div class="records-content" id="prescriptions-tab">
+                    <div class="medical-history">
+                        <h4>Prescription History</h4>
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prescription-history-body">
+                                <!-- Prescription history will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="prescription-form">
+                        <h4>Add New Prescription</h4>
+                        <div class="form-group">
+                            <label for="prescription-date">Date</label>
+                            <input type="date" id="prescription-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Medications</label>
+                            <div class="prescription-items-list" id="prescription-items-list">
+                                <div class="prescription-item-row">
+                                    <input type="text" placeholder="Medication name" class="med-name">
+                                    <input type="text" placeholder="Dosage" class="med-dosage">
+                                    <input type="text" placeholder="Frequency" class="med-frequency">
+                                    <input type="text" placeholder="Duration" class="med-duration">
+                                    <input type="text" placeholder="Instructions" class="med-instructions">
+                                    <button class="remove-item" type="button">&times;</button>
+                                </div>
+                            </div>
+                            <button type="button" class="add-item-btn" id="add-medication-btn">
+                                <i class="fas fa-plus"></i> Add Medication
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prescription-notes">Additional Notes</label>
+                            <textarea id="prescription-notes" placeholder="Enter any additional notes"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="save-prescription">
+                            <i class="fas fa-save"></i> Save Prescription
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="save-patient-info">
+                    <i class="fas fa-save"></i> Save All Changes
+                </button>
+                <button class="btn btn-outline close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const patients = [
+            { 
+                id: 2001, 
+                name: "Juan Dela Cruz", 
+                dob: "1990-05-15",
+                gender: "male",
+                contact: "0917-123-4567",
+                bloodType: "O+",
+                allergies: "Penicillin, Pollen",
+                medications: "None",
+                conditions: "None",
+                lastVisit: "2025-02-15", 
+                bmi: 22.5 
+            },
+            { 
+                id: 2002, 
+                name: "Maria Santos", 
+                dob: "1988-03-22",
+                gender: "female",
+                contact: "0918-234-5678",
+                bloodType: "A+",
+                allergies: "None",
+                medications: "Vitamin D supplement",
+                conditions: "None",
+                lastVisit: "2025-01-20", 
+                bmi: 19.2 
+            },
+            { 
+                id: 2003, 
+                name: "Pedro Reyes", 
+                dob: "1979-11-08",
+                gender: "male",
+                contact: "0919-345-6789",
+                bloodType: "B+",
+                allergies: "Shellfish",
+                medications: "Blood pressure medication",
+                conditions: "Hypertension",
+                lastVisit: "2024-12-10", 
+                bmi: 28.7 
+            },
+            { 
+                id: 2004, 
+                name: "Ana Lopez", 
+                dob: "1995-07-30",
+                gender: "female",
+                contact: "0920-456-7890",
+                bloodType: "AB+",
+                allergies: "Dust mites",
+                medications: "None",
+                conditions: "None",
+                lastVisit: "2025-03-05", 
+                bmi: 24.9 
+            },
+            { 
+                id: 2005, 
+                name: "Luis Garcia", 
+                dob: "1965-02-14",
+                gender: "male",
+                contact: "0921-567-8901",
+                bloodType: "O-",
+                allergies: "None",
+                medications: "Diabetes medication, Cholesterol medication",
+                conditions: "Type 2 Diabetes, High Cholesterol",
+                lastVisit: "2025-02-28", 
+                bmi: 31.2 
+            }
+        ];
+
+        // Bookings data
+        const bookings = [
+            {
+                id: 1001,
+                patientId: 2001,
+                patientName: "Juan Dela Cruz",
+                date: "2025-03-25",
+                time: "10:00 AM",
+                service: "Dental Cleaning",
+                status: "pending",
+                assignedDoctor: "",
+                notes: ""
+            },
+            {
+                id: 1002,
+                patientId: 2002,
+                patientName: "Maria Santos",
+                date: "2025-03-25",
+                time: "11:30 AM",
+                service: "Medical Checkup",
+                status: "pending",
+                assignedDoctor: "",
+                notes: ""
+            },
+            {
+                id: 1003,
+                patientId: 2003,
+                patientName: "Pedro Reyes",
+                date: "2025-03-26",
+                time: "2:00 PM",
+                service: "Tooth Extraction",
+                status: "pending",
+                assignedDoctor: "",
+                notes: ""
+            },
+            {
+                id: 1004,
+                patientId: 2004,
+                patientName: "Ana Lopez",
+                date: "2025-03-26",
+                time: "3:30 PM",
+                service: "Dental Pasta",
+                status: "pending",
+                assignedDoctor: "",
+                notes: ""
+            },
+            {
+                id: 1005,
+                patientId: 2005,
+                patientName: "Luis Garcia",
+                date: "2025-03-27",
+                time: "9:00 AM",
+                service: "Blood Pressure Monitoring",
+                status: "approved",
+                assignedDoctor: "Dr. Carolyn Go-Uang",
+                notes: "Regular follow-up for hypertension"
+            }
+        ];
+
+        // Medical records data
+        const medicalRecords = [
+            {
+                id: 4001,
+                patientId: 2001,
+                date: "2025-02-15",
+                doctor: "Dr. Concepcion Tundag",
+                diagnosis: "Dental caries in lower left first molar",
+                treatment: "Tooth filling performed"
+            },
+            {
+                id: 4002,
+                patientId: 2001,
+                date: "2024-11-10",
+                doctor: "Dr. Carolyn Go-Uang",
+                diagnosis: "Upper respiratory infection",
+                treatment: "Symptomatic treatment"
+            },
+            {
+                id: 4003,
+                patientId: 2002,
+                date: "2025-01-20",
+                doctor: "Dr. Jewel Ann Marie Abella",
+                diagnosis: "Hypertension follow-up",
+                treatment: "Medication adjustment"
+            }
+        ];
+
+        // Prescriptions data
+        const prescriptions = [
+            {
+                id: 5001,
+                patientId: 2001,
+                date: "2025-02-15",
+                items: [
+                    { name: "Ibuprofen", dosage: "400mg", frequency: "As needed for pain", duration: "3 days" }
+                ]
+            },
+            {
+                id: 5002,
+                patientId: 2001,
+                date: "2024-11-10",
+                items: [
+                    { name: "Paracetamol", dosage: "500mg", frequency: "Every 6 hours", duration: "5 days" },
+                    { name: "Amoxicillin", dosage: "500mg", frequency: "Three times daily", duration: "7 days" }
+                ]
+            },
+            {
+                id: 5003,
+                patientId: 2002,
+                date: "2025-01-20",
+                items: [
+                    { name: "Lisinopril", dosage: "10mg", frequency: "Once daily", duration: "30 days" }
+                ]
+            }
+        ];
+
+        // Messages data
+        const messages = [
+            { id: 3001, patientId: 2001, patientName: "Juan Dela Cruz", content: "Hello, I wanted to confirm my appointment for tomorrow.", timestamp: "2025-03-19 14:30", sender: "patient" },
+            { id: 3002, patientId: 2001, patientName: "Juan Dela Cruz", content: "Yes, your appointment is confirmed for 10 AM tomorrow.", timestamp: "2025-03-19 14:45", sender: "staff" },
+            { id: 3003, patientId: 2002, patientName: "Maria Santos", content: "I'm feeling better now. Should I still come for my appointment?", timestamp: "2025-03-19 16:20", sender: "patient" }
+        ];
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBookings();
+            renderPatients();
+            populateSelectOptions();
+            setupEventListeners();
+        });
+
+        // Render bookings table
+        function renderBookings() {
+            const table = document.getElementById('bookings-table');
+            table.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.patientName}</td>
+                    <td>${booking.date} ${booking.time}</td>
+                    <td>${booking.service}</td>
+                    <td><span class="status-badge status-${booking.status}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</span></td>
+                    <td class="action-buttons">
+                        ${booking.status === 'pending' ? `
+                            <button class="btn btn-success btn-sm approve-booking" data-id="${booking.id}">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-warning btn-sm assign-doctor" data-id="${booking.id}">
+                                <i class="fas fa-user-md"></i> Assign Doctor
+                            </button>
+                            <button class="btn btn-outline btn-sm reject-booking" data-id="${booking.id}">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        ` : `
+                            <span>Assigned to: ${booking.assignedDoctor}</span>
+                        `}
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        // Render patients table
+        function renderPatients() {
+            const table = document.getElementById('patients-table');
+            table.innerHTML = '';
+            
+            patients.forEach(patient => {
+                const bmiCategory = getBMICategory(patient.bmi);
+                const bmiClass = `bmi-${bmiCategory.toLowerCase().replace(' ', '')}`;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${patient.id}</td>
+                    <td>${patient.name}</td>
+                    <td>${patient.lastVisit}</td>
+                    <td><span class="${bmiClass}">${patient.bmi} (${bmiCategory})</span></td>
+                    <td class="action-buttons">
+                        <button class="btn btn-primary btn-sm view-records" data-id="${patient.id}">
+                            <i class="fas fa-file-medical"></i> Records
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        // Get BMI category
+        function getBMICategory(bmi) {
+            if (bmi < 18.5) return "Underweight";
+            if (bmi < 25) return "Normal";
+            if (bmi < 30) return "Overweight";
+            return "Obese";
+        }
+
+        // Populate select options with patients
+        function populateSelectOptions() {
+            const patientSelect = document.getElementById('patient-select');
+            const messagePatient = document.getElementById('message-patient');
+            
+            patientSelect.innerHTML = '<option value="">-- Select Patient --</option>';
+            messagePatient.innerHTML = '<option value="">-- Select Patient --</option>';
+            
+            patients.forEach(patient => {
+                const option1 = document.createElement('option');
+                option1.value = patient.id;
+                option1.textContent = patient.name;
+                patientSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = patient.id;
+                option2.textContent = patient.name;
+                messagePatient.appendChild(option2);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Records tab functionality
+            document.querySelectorAll('.records-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.records-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.records-content').forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(`${this.dataset.tab}-tab`).classList.add('active');
+                });
+            });
+            
+            // View records
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.view-records')) {
+                    const patientId = e.target.closest('.view-records').dataset.id;
+                    showRecordsModal(patientId);
+                }
+            });
+            
+            // Booking actions
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.approve-booking')) {
+                    const bookingId = e.target.closest('.approve-booking').dataset.id;
+                    approveBooking(bookingId);
+                }
+                
+                if (e.target.closest('.assign-doctor')) {
+                    const bookingId = e.target.closest('.assign-doctor').dataset.id;
+                    showAssignDoctorModal(bookingId);
+                }
+                
+                if (e.target.closest('.reject-booking')) {
+                    const bookingId = e.target.closest('.reject-booking').dataset.id;
+                    rejectBooking(bookingId);
+                }
+            });
+            
+            // Save doctor assignment
+            document.getElementById('save-assignment').addEventListener('click', saveDoctorAssignment);
+            
+            // Modal close buttons
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // Patient search
+            document.getElementById('patient-search').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#patients-table tr');
+                
+                rows.forEach(row => {
+                    const name = row.cells[1].textContent.toLowerCase();
+                    if (name.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Booking search
+            document.getElementById('booking-search').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#bookings-table tr');
+                
+                rows.forEach(row => {
+                    const name = row.cells[1].textContent.toLowerCase();
+                    if (name.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+            
+            // BMI Calculator
+            document.getElementById('calculate-bmi').addEventListener('click', calculateBMI);
+            
+            // Send message
+            document.getElementById('send-message').addEventListener('click', sendMessage);
+            document.getElementById('new-message').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            // Message patient selection
+            document.getElementById('message-patient').addEventListener('change', function() {
+                const patientId = this.value;
+                if (patientId) {
+                    loadMessages(patientId);
+                } else {
+                    document.getElementById('message-list').innerHTML = '<p>Select a patient to view messages</p>';
+                }
+            });
+            
+            // Prescription form functionality
+            document.getElementById('add-medication-btn').addEventListener('click', addMedicationRow);
+            
+            document.getElementById('save-prescription').addEventListener('click', savePrescription);
+            
+            document.getElementById('save-visit').addEventListener('click', saveVisit);
+            
+            document.getElementById('save-patient-info').addEventListener('click', savePatientInfo);
+        }
+
+        // Show assign doctor modal
+        function showAssignDoctorModal(bookingId) {
+            const booking = bookings.find(b => b.id == bookingId);
+            if (!booking) return;
+            
+            // Populate modal with booking information
+            document.getElementById('appointment-patient').value = booking.patientName;
+            document.getElementById('appointment-service').value = booking.service;
+            document.getElementById('appointment-date').value = `${booking.date} ${booking.time}`;
+            document.getElementById('assigned-doctor').value = booking.assignedDoctor || '';
+            document.getElementById('appointment-notes').value = booking.notes || '';
+            
+            // Store the booking ID for later use
+            document.getElementById('assign-doctor-modal').dataset.bookingId = bookingId;
+            
+            // Show the modal
+            document.getElementById('assign-doctor-modal').style.display = 'flex';
+        }
+
+        // Save doctor assignment
+        function saveDoctorAssignment() {
+            const bookingId = document.getElementById('assign-doctor-modal').dataset.bookingId;
+            const doctor = document.getElementById('assigned-doctor').value;
+            const notes = document.getElementById('appointment-notes').value;
+            
+            if (!doctor) {
+                alert('Please select a doctor to assign.');
+                return;
+            }
+            
+            const booking = bookings.find(b => b.id == bookingId);
+            if (booking) {
+                // Update booking with assigned doctor
+                booking.assignedDoctor = document.getElementById('assigned-doctor').options[document.getElementById('assigned-doctor').selectedIndex].text;
+                booking.notes = notes;
+                booking.status = 'approved';
+                
+                // Update the bookings table
+                renderBookings();
+                
+                // Close the modal
+                document.getElementById('assign-doctor-modal').style.display = 'none';
+                
+                alert('Doctor assigned successfully!');
+            }
+        }
+
+        // Approve booking
+        function approveBooking(bookingId) {
+            const booking = bookings.find(b => b.id == bookingId);
+            if (booking) {
+                // If no doctor is assigned, show the assign doctor modal
+                if (!booking.assignedDoctor) {
+                    showAssignDoctorModal(bookingId);
+                } else {
+                    // Otherwise, just approve the booking
+                    booking.status = 'approved';
+                    renderBookings();
+                    alert('Booking approved successfully!');
+                }
+            }
+        }
+
+        // Reject booking
+        function rejectBooking(bookingId) {
+            if (confirm('Are you sure you want to reject this booking?')) {
+                const booking = bookings.find(b => b.id == bookingId);
+                if (booking) {
+                    booking.status = 'rejected';
+                    renderBookings();
+                    alert('Booking rejected successfully!');
+                }
+            }
+        }
+
+        // Show records modal
+        function showRecordsModal(patientId) {
+            const patient = patients.find(p => p.id == patientId);
+            if (!patient) return;
+            
+            // Populate patient information
+            document.getElementById('record-patient-id').value = patient.id;
+            document.getElementById('record-patient-name').value = patient.name;
+            document.getElementById('record-patient-dob').value = patient.dob;
+            document.getElementById('record-patient-gender').value = patient.gender;
+            document.getElementById('record-patient-contact').value = patient.contact;
+            document.getElementById('record-patient-bloodtype').value = patient.bloodType;
+            document.getElementById('record-patient-allergies').value = patient.allergies;
+            document.getElementById('record-patient-medications').value = patient.medications;
+            document.getElementById('record-patient-conditions').value = patient.conditions;
+            
+            // Load medical history
+            loadMedicalHistory(patientId);
+            
+            // Load prescription history
+            loadPrescriptionHistory(patientId);
+            
+            // Set today's date as default for forms
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('visit-date').value = today;
+            document.getElementById('prescription-date').value = today;
+            
+            // Show the modal
+            document.getElementById('records-modal').style.display = 'flex';
+        }
+
+        // Load medical history for a patient
+        function loadMedicalHistory(patientId) {
+            const tableBody = document.getElementById('medical-history-body');
+            tableBody.innerHTML = '';
+            
+            const patientRecords = medicalRecords.filter(record => record.patientId == patientId);
+            
+            if (patientRecords.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center;">No medical history found</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort records by date (newest first)
+            patientRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            patientRecords.forEach(record => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${record.date}</td>
+                    <td>${record.doctor}</td>
+                    <td>${record.diagnosis}</td>
+                    <td>${record.treatment}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Load prescription history for a patient
+        function loadPrescriptionHistory(patientId) {
+            const tableBody = document.getElementById('prescription-history-body');
+            tableBody.innerHTML = '';
+            
+            const patientPrescriptions = prescriptions.filter(p => p.patientId == patientId);
+            
+            if (patientPrescriptions.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">No prescription history found</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort prescriptions by date (newest first)
+            patientPrescriptions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            patientPrescriptions.forEach(prescription => {
+                prescription.items.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${prescription.date}</td>
+                        <td>${item.name}</td>
+                        <td>${item.dosage}</td>
+                        <td>${item.frequency}</td>
+                        <td>${item.duration}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            });
+        }
+
+        // Calculate BMI
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (!height || !weight) {
+                alert('Please enter both height and weight.');
+                return;
+            }
+            
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+            const bmiRounded = bmi.toFixed(1);
+            
+            let category = '';
+            let bmiClass = '';
+            
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                bmiClass = 'bmi-underweight';
+            } else if (bmi < 25) {
+                category = 'Normal weight';
+                bmiClass = 'bmi-normal';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+                bmiClass = 'bmi-overweight';
+            } else {
+                category = 'Obese';
+                bmiClass = 'bmi-obese';
+            }
+            
+            const resultDiv = document.getElementById('bmi-result');
+            resultDiv.innerHTML = `
+                <p>BMI: ${bmiRounded}</p>
+                <p>Category: ${category}</p>
+            `;
+            resultDiv.className = `bmi-result ${bmiClass}`;
+            resultDiv.style.display = 'block';
+            
+            // Update BMI meter
+            updateBMIMeter(bmi);
+        }
+
+        // Update BMI meter indicator
+        function updateBMIMeter(bmi) {
+            const indicator = document.getElementById('bmi-indicator');
+            
+            // BMI ranges from 15 to 40 on our meter
+            const minBMI = 15;
+            const maxBMI = 40;
+            
+            // Calculate position percentage (0% to 100%)
+            let position = ((bmi - minBMI) / (maxBMI - minBMI)) * 100;
+            
+            // Clamp between 0% and 100%
+            position = Math.max(0, Math.min(100, position));
+            
+            indicator.style.left = `${position}%`;
+        }
+
+        // Load messages for a patient
+        function loadMessages(patientId) {
+            const messageList = document.getElementById('message-list');
+            messageList.innerHTML = '';
+            
+            const patientMessages = messages.filter(m => m.patientId == patientId);
+            
+            if (patientMessages.length === 0) {
+                messageList.innerHTML = '<p>No messages yet. Start a conversation!</p>';
+                return;
+            }
+            
+            patientMessages.forEach(message => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-item';
+                messageDiv.innerHTML = `
+                    <p><strong>${message.sender === 'patient' ? message.patientName : 'Clinic Staff'}</strong> <small>${message.timestamp}</small></p>
+                    <p>${message.content}</p>
+                `;
+                messageList.appendChild(messageDiv);
+            });
+            
+            messageList.scrollTop = messageList.scrollHeight;
+        }
+
+        // Send message to patient
+        function sendMessage() {
+            const patientId = document.getElementById('message-patient').value;
+            const messageInput = document.getElementById('new-message');
+            const content = messageInput.value.trim();
+            
+            if (!patientId) {
+                alert('Please select a patient first.');
+                return;
+            }
+            
+            if (!content) {
+                alert('Please enter a message.');
+                return;
+            }
+            
+            const patient = patients.find(p => p.id == patientId);
+            if (!patient) return;
+            
+            // Add new message
+            const newMessage = {
+                id: messages.length + 1,
+                patientId: parseInt(patientId),
+                patientName: patient.name,
+                content: content,
+                timestamp: new Date().toLocaleString(),
+                sender: 'staff'
+            };
+            
+            messages.push(newMessage);
+            loadMessages(patientId);
+            messageInput.value = '';
+            
+            alert('Message sent successfully!');
+        }
+
+        // Add medication row to prescription form
+        function addMedicationRow() {
+            const itemsList = document.getElementById('prescription-items-list');
+            const newRow = document.createElement('div');
+            newRow.className = 'prescription-item-row';
+            newRow.innerHTML = `
+                <input type="text" placeholder="Medication name" class="med-name">
+                <input type="text" placeholder="Dosage" class="med-dosage">
+                <input type="text" placeholder="Frequency" class="med-frequency">
+                <input type="text" placeholder="Duration" class="med-duration">
+                <input type="text" placeholder="Instructions" class="med-instructions">
+                <button class="remove-item" type="button">&times;</button>
+            `;
+            itemsList.appendChild(newRow);
+            
+            // Add event listener to the new remove button
+            newRow.querySelector('.remove-item').addEventListener('click', function() {
+                newRow.remove();
+            });
+        }
+
+        // Save prescription
+        function savePrescription() {
+            const patientId = document.getElementById('record-patient-id').value;
+            const date = document.getElementById('prescription-date').value;
+            const notes = document.getElementById('prescription-notes').value;
+            
+            if (!date) {
+                alert('Please select a date for the prescription.');
+                return;
+            }
+            
+            // Collect medication data
+            const medicationRows = document.querySelectorAll('.prescription-item-row');
+            const items = [];
+            
+            medicationRows.forEach(row => {
+                const name = row.querySelector('.med-name').value;
+                const dosage = row.querySelector('.med-dosage').value;
+                const frequency = row.querySelector('.med-frequency').value;
+                const duration = row.querySelector('.med-duration').value;
+                const instructions = row.querySelector('.med-instructions').value;
+                
+                if (name && dosage && frequency && duration) {
+                    items.push({
+                        name: name,
+                        dosage: dosage,
+                        frequency: frequency,
+                        duration: duration,
+                        instructions: instructions
+                    });
+                }
+            });
+            
+            if (items.length === 0) {
+                alert('Please add at least one medication to the prescription.');
+                return;
+            }
+            
+            // Create new prescription
+            const newPrescription = {
+                id: prescriptions.length + 1,
+                patientId: parseInt(patientId),
+                date: date,
+                items: items
+            };
+            
+            // Add to prescriptions array
+            prescriptions.push(newPrescription);
+            
+            // Reload prescription history
+            loadPrescriptionHistory(patientId);
+            
+            // Reset form
+            document.getElementById('prescription-notes').value = '';
+            document.getElementById('prescription-items-list').innerHTML = `
+                <div class="prescription-item-row">
+                    <input type="text" placeholder="Medication name" class="med-name">
+                    <input type="text" placeholder="Dosage" class="med-dosage">
+                    <input type="text" placeholder="Frequency" class="med-frequency">
+                    <input type="text" placeholder="Duration" class="med-duration">
+                    <input type="text" placeholder="Instructions" class="med-instructions">
+                    <button class="remove-item" type="button">&times;</button>
+                </div>
+            `;
+            
+            // Re-add event listener to the remove button
+            document.querySelector('.remove-item').addEventListener('click', function() {
+                document.getElementById('prescription-items-list').innerHTML = '';
+                addMedicationRow();
+            });
+            
+            alert('Prescription saved successfully!');
+        }
+
+        // Save visit record
+        function saveVisit() {
+            const patientId = document.getElementById('record-patient-id').value;
+            const date = document.getElementById('visit-date').value;
+            const doctor = document.getElementById('visit-doctor').value;
+            const diagnosis = document.getElementById('visit-diagnosis').value;
+            const treatment = document.getElementById('visit-treatment').value;
+            
+            if (!date || !doctor || !diagnosis) {
+                alert('Please fill in all required fields: Date, Doctor, and Diagnosis.');
+                return;
+            }
+            
+            // Create new medical record
+            const newRecord = {
+                id: medicalRecords.length + 1,
+                patientId: parseInt(patientId),
+                date: date,
+                doctor: document.getElementById('visit-doctor').options[document.getElementById('visit-doctor').selectedIndex].text,
+                diagnosis: diagnosis,
+                treatment: treatment
+            };
+            
+            // Add to medical records array
+            medicalRecords.push(newRecord);
+            
+            // Reload medical history
+            loadMedicalHistory(patientId);
+            
+            // Reset form
+            document.getElementById('visit-diagnosis').value = '';
+            document.getElementById('visit-treatment').value = '';
+            
+            alert('Visit record saved successfully!');
+        }
+
+        // Save patient information
+        function savePatientInfo() {
+            const patientId = document.getElementById('record-patient-id').value;
+            const patient = patients.find(p => p.id == patientId);
+            
+            if (patient) {
+                // Update patient information
+                patient.name = document.getElementById('record-patient-name').value;
+                patient.dob = document.getElementById('record-patient-dob').value;
+                patient.gender = document.getElementById('record-patient-gender').value;
+                patient.contact = document.getElementById('record-patient-contact').value;
+                patient.bloodType = document.getElementById('record-patient-bloodtype').value;
+                patient.allergies = document.getElementById('record-patient-allergies').value;
+                patient.medications = document.getElementById('record-patient-medications').value;
+                patient.conditions = document.getElementById('record-patient-conditions').value;
+                
+                // Update the patients table
+                renderPatients();
+                
+                alert('Patient information updated successfully!');
+            }
+        }
+    </script>
+</body>
+</html>
